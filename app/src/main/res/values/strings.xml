@@ -83,6 +83,6 @@
     <string name="import_from_capture">Screen capture</string>
     <string name="menu_about">About</string>
     <string name="clear_history">Clear history</string>
-    <string name="switch_crop_status_bar">自动裁剪状态栏与标题栏</string>
+    <string name="switch_crop_status_bar">自动裁剪状态栏</string>
     <string name="menu_divider" translatable="false">-</string>
 </resources>

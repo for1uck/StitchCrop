@@ -91,19 +91,15 @@ class App : Application() {
       return (24 * Resources.getSystem().displayMetrics.density).toInt()
     }
 
-    /** 应用顶部固定标题栏高度（dp）。微信页面实测为 42dp，与滑动内容无关 */
-    private const val TITLE_BAR_DP = 42f
-
     /**
-     * 裁掉图片顶部的状态栏与固定标题栏（返回箭头 / 右上角更多按钮所在的一条）。
+     * 裁掉图片顶部的状态栏。
      * 若启用了自动裁剪设置，则返回裁剪后的 bitmap；否则返回原图。
      */
     fun cropStatusBarIfNeeded(bitmap: Bitmap): Bitmap {
       if (!sp.getBoolean("auto_crop_status_bar", true)) return bitmap
       val statusBarPx = getStatusBarHeight()
       if (statusBarPx <= 0) return bitmap
-      val titleBarPx = (TITLE_BAR_DP * app.resources.displayMetrics.density).toInt()
-      var cropTop = statusBarPx + titleBarPx
+      var cropTop = statusBarPx
       // 安全钳制：最多裁掉图片高度的 1/4，避免异常参数把内容整体切掉
       cropTop = min(cropTop, bitmap.height / 4)
       if (cropTop <= 0 || cropTop >= bitmap.height - 1) return bitmap
