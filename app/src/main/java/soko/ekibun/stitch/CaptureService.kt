@@ -13,7 +13,8 @@ class CaptureService : Service() {
   private val notification by lazy { Notification(this) }
 
   fun capture() {
-    val bmp = screenCapture?.capture()
+    val rawBmp = screenCapture?.capture()
+    val bmp = rawBmp?.let { App.cropStatusBarIfNeeded(it) }
     val projectKey = App.captureProject
     if (bmp == null || projectKey == null) {
       Toast.makeText(this, R.string.throw_error_capture, Toast.LENGTH_LONG).show()

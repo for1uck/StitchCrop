@@ -142,7 +142,7 @@ class MainActivity : Activity() {
         .setPositiveButton(getString(R.string.menu_github)) { _, _ ->
           try {
             val intent = Intent(Intent.ACTION_VIEW)
-            intent.data = Uri.parse("https://github.com/ekibun/Stitch")
+            intent.data = Uri.parse("https://github.com/for1uck/StitchCrop")
             startActivity(intent)
           } catch (e: Exception) {
             Toast.makeText(this, R.string.open_error, Toast.LENGTH_SHORT).show()
@@ -159,6 +159,12 @@ class MainActivity : Activity() {
     headerView.findViewById<View>(R.id.menu_clear_history).setOnClickListener {
       App.clearProjects()
       adapter.updateProjects()
+    }
+    headerView.findViewById<android.widget.CheckBox>(R.id.switch_crop_status_bar).apply {
+      isChecked = App.sp.getBoolean("auto_crop_status_bar", true)
+      setOnCheckedChangeListener { _, isChecked ->
+        App.sp.edit().putBoolean("auto_crop_status_bar", isChecked).apply()
+      }
     }
   }
 }

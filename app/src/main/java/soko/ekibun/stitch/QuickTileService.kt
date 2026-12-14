@@ -49,7 +49,7 @@ class QuickTileService : TileService() {
       qsTile.label = "Stitching"
     } else {
       qsTile.state = Tile.STATE_INACTIVE
-      qsTile.label = "Stitch"
+      qsTile.label = "StitchCrop"
     }
     qsTile.updateTile() //更新Tile
   }

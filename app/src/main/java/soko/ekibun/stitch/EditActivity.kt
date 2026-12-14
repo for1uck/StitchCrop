@@ -372,7 +372,8 @@ class EditActivity : Activity() {
 
   private fun addImage(uri: Uri) {
     try {
-      val bitmap = BitmapFactory.decodeStream(contentResolver.openInputStream(uri))
+      val rawBitmap = BitmapFactory.decodeStream(contentResolver.openInputStream(uri))
+      val bitmap = rawBitmap?.let { App.cropStatusBarIfNeeded(it) } ?: return
       val key = App.bitmapCache.saveBitmap(projectKey, bitmap)
       val info = Stitch.StitchInfo(key, bitmap.width, bitmap.height)
       project.stitchInfo.add(info)
@@ -397,7 +398,7 @@ class EditActivity : Activity() {
     val intent = Intent(Intent.ACTION_GET_CONTENT)
     intent.type = "image/*"
     intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-    startActivityForResult(Intent.createChooser(intent, "Stitch"), requesetCode)
+    startActivityForResult(Intent.createChooser(intent, "StitchCrop"), requesetCode)
   }
 
   private fun stitch(homo: Boolean, diff: Boolean) {

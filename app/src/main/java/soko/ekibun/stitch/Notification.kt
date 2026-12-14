@@ -26,7 +26,7 @@ class Notification(private val service: CaptureService) {
     )
     if (Build.VERSION.SDK_INT > 25) {
       val channel =
-        NotificationChannel("stitch", "Stitch", NotificationManager.IMPORTANCE_MIN)
+        NotificationChannel("stitch", "StitchCrop", NotificationManager.IMPORTANCE_MIN)
       manager.createNotificationChannel(channel)
     }
     NotificationCompat.Builder(service.applicationContext, "stitch")

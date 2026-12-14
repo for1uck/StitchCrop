@@ -22,13 +22,13 @@ class BitmapCache(var app: App) {
     stream.close()
 
     val contentUri =
-      FileProvider.getUriForFile(app, "soko.ekibun.stitch.fileprovider", imageFile)!!
+      FileProvider.getUriForFile(app, "${app.packageName}.fileprovider", imageFile)!!
     val shareIntent = Intent()
     shareIntent.action = Intent.ACTION_SEND
     shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     shareIntent.setDataAndType(contentUri, "image/png")
     shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri)
-    return Intent.createChooser(shareIntent, "Stitch")
+    return Intent.createChooser(shareIntent, "StitchCrop")
   }
 
   private val memoryCache: LruCache<String?, Bitmap?> by lazy {

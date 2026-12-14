@@ -267,7 +267,7 @@ class EditView(context: Context, attrs: AttributeSet?) : SurfaceView(context, at
     ScaleGestureDetector(
       context,
       object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-        override fun onScaleBegin(detector: ScaleGestureDetector?): Boolean {
+        override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
           beginScale = scale
           return super.onScaleBegin(detector)
         }

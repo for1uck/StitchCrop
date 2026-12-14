@@ -37,34 +37,27 @@ static def gitVersionTag() {
 }
 
 android {
-    compileSdkVersion 31
+    compileSdkVersion 34
+    namespace 'soko.ekibun.stitch'
 
     defaultConfig {
-        applicationId "soko.ekibun.stitch"
+        applicationId "com.stitch.crop"
         minSdkVersion 21
-        //noinspection OldTargetApi
+        // 保持与原项目一致，避免 Android 14 对前台服务类型的强制要求
         targetSdkVersion 31
         versionCode gitVersionCode()
         versionName gitVersionTag()
+        // 仅打包 arm64-v8a（预编译原生库只有该架构）
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
     }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
-    splits {
-        abi {
-            enable true
-            universalApk true
-        }
-    }
-    signingConfigs {
-        debug {
-            keyAlias 'ekibun'
-            keyPassword 'ekibun'
-            storeFile file('D:/OneDrive/ekibun.jks')
-            storePassword 'ekibun'
+            // 使用本机 debug 密钥签名，便于直接分发；如需正式签名请自行配置 signingConfigs.release
+            signingConfig signingConfigs.debug
         }
     }
     compileOptions {
@@ -74,13 +67,8 @@ android {
     kotlinOptions {
         jvmTarget = '1.8'
     }
-    ndkVersion '22.1.7171670'
-    externalNativeBuild {
-        cmake {
-            version '3.22.1'
-            path (project.projectDir.toString() + '/src/main/jni/CMakeLists.txt')
-        }
-    }
+    // 原生库使用预编译产物：app/src/main/jniLibs/arm64-v8a/libstitch.so
+    // （从官方 release APK 提取，OpenCV 已静态链接，无需 NDK/CMake/OpenCV 源码）
 }
 
 dependencies {
