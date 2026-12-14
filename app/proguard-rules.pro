@@ -20,3 +20,9 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 -keep class soko.ekibun.stitch.Stitch$StitchInfo { *; }
+
+# Gson 反射与泛型支持（R8 full mode 会剥掉 Signature，导致 TypeToken 解析失败）
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken

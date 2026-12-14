@@ -54,7 +54,8 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled true
+            // 关闭混淆：R8 full mode 会破坏 Gson TypeToken 的泛型信息，导致项目数据无法还原
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // 使用本机 debug 密钥签名，便于直接分发；如需正式签名请自行配置 signingConfigs.release
             signingConfig signingConfigs.debug
